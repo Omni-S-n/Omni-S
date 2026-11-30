@@ -6,16 +6,21 @@
 
 ## 1. 四条基本底线
 
-1. **禁止直接向 `main` 分支推送代码**：所有改动必须通过 Pull Request (PR) 合并。
+1. **禁止直接向 `main` 或 `dev` 分支推送代码**：所有改动必须从 `dev` 切出功能分支，完成后通过 Pull Request (PR) 合并回 `dev`；联调稳定后由项目负责人统一将 `dev` 合并至 `main`。
 2. **禁止提交原始数据、模型权重和运行结果**：大数据统一存放在服务器 `/Dataset/spatial-project/`，仓库只保留代码、契约、文档和极小体积的测试样例（建议单文件 < 5 MB）。
 3. **接口先行，契约对齐**：修改任何跨模块数据格式、字段名、错误码或命令行参数前，先在 `contracts/` 中更新文档并通知上下游成员。
 4. **不在非负责目录随意改动**：跨模块修改请先与对应目录负责人沟通，或在 PR 中 @ 对应负责人审核。
 
 ---
 
-## 2. 分支命名规范
+## 2. 分支模型与命名规范
 
-统一从最新的 `main` 分支切出工作分支，格式为 `<模块或类型>/<简短描述>`：
+### 长期分支
+- **`main`**：稳定发布分支，始终保持可运行/可演示状态，**仅接受来自 `dev` 的 PR 合并**（由项目负责人审核合并）。
+- **`dev`**：日常开发与联调集成分支，**所有成员的功能分支统一从 `dev` 切出，并 PR 合并回 `dev`**。
+
+### 功能分支命名
+统一从最新的 `dev` 分支切出工作分支，格式为 `<模块或类型>/<简短描述>`：
 
 - `research/<topic>`：科研平台/算法调研文档（如 `research/xenium-platform-mapping`）
 - `data/<topic>`：数据读取、标准化、基础检查（如 `data/xenium-reader`）
@@ -28,8 +33,8 @@
 
 示例：
 ```bash
-git checkout main
-git pull origin main
+git checkout dev
+git pull origin dev
 git checkout -b algo/stinr-wrapper
 ```
 
@@ -66,6 +71,7 @@ git checkout -b algo/stinr-wrapper
 ## 5. Pull Request 合并流程
 
 1. 本地确认没有误提交大文件（`git status` 检查）。
-2. 在 GitHub 上创建 PR，按 PR 模板填写改动内容、影响模块与验证方式。
+2. 在 GitHub 上创建 PR，**目标分支（base）选择 `dev`**，按 PR 模板填写改动内容、影响模块与验证方式。
 3. 指定项目负责人（以及受影响的上下游成员）为 Reviewer。
-4. 评审通过后合并至 `main`，合并后可删除已完成的临时功能分支。
+4. 评审通过后合并至 `dev`，合并后可删除已完成的临时功能分支。
+5. 当阶段性功能在 `dev` 联调验证通过后，由项目负责人创建 `dev → main` 的 PR 合并发布。

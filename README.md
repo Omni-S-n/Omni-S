@@ -56,7 +56,7 @@ Omni-S/
 1. 先阅读协作规范：[CONTRIBUTING.md](CONTRIBUTING.md)。
 2. 阅读项目总体协作方案与目录规范：[docs/architecture/README.md](docs/architecture/README.md)。
 3. 进入你负责的模块目录，阅读该目录下的 `README.md`，了解输入输出契约和交付要求。
-4. 从 `main` 切出自己的功能分支进行开发，完成后提交 Pull Request（禁止直接 push 到 `main`）。
+4. 从 `dev` 切出自己的功能分支进行开发，完成后提交 Pull Request 合并回 `dev`（禁止直接 push 到 `main` 或 `dev`；阶段联调通过后由项目负责人统一将 `dev` 合并至 `main`）。
 
 ---
 
