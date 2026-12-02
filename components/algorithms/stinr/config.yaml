@@ -1,0 +1,15 @@
+# STINR 算法默认参数配置
+algorithm: stinr
+version: "0.1.0"
+
+params:
+  seed: 42
+  epochs: 300
+  lr: 0.005
+  inr_width: 200
+  inr_depth: 4
+  enc_width: 128
+  latent_dim: 32
+  n_domains: 4
+  scale_factor: 10000.0
+  device: "auto"

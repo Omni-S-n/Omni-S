@@ -1,0 +1,35 @@
+# 算法输出契约（提交给工作流编排 & 异常捕获成员用于输出完整性验证）
+algorithm: stinr
+
+outputs:
+  - name: reconstructed_expression
+    path: "reconstructed_expression.h5ad"
+    format: H5AD
+    required: true
+    description: >
+      重构结果 AnnData：X 为重构表达 X_rec；layers['raw_counts'] 存原始计数 Y；
+      layers['log_norm'] 存内部对数归一化矩阵 X_norm；保留原 obs/var/obsm['spatial']/uns['omni_s']
+      及可选 obsm['ground_truth_proportions']；新增 obs['spatial_domain']、obsm['latent_Z']，
+      提供 sc_ref 时新增 obsm['cell_proportions']。
+  - name: spatial_domains
+    path: "spatial_domains.csv"
+    format: CSV
+    required: true
+    description: "空间域聚类结果表，包含列：spot_id,slice_id,x,y,spatial_domain"
+  - name: latent_representation
+    path: "latent_representation.npy"
+    format: NPY
+    required: true
+    description: "float32 隐空间特征矩阵，形状 (N, latent_dim)"
+  - name: cell_proportions
+    path: "cell_proportions.csv"
+    format: CSV
+    required: false
+    description: "Spot 级细胞类型比例矩阵（仅在提供 --sc-ref 时输出，第一列 spot_id，其余列为细胞类型名）"
+  - name: run_summary
+    path: "run_summary.json"
+    format: JSON
+    required: true
+    description: >
+      运行摘要元数据，包含 algorithm、version、device、epochs、elapsed_sec、
+      final_loss、n_spots、n_genes、n_slices、n_domains、has_deconvolution。

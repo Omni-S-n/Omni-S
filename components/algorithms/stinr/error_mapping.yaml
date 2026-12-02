@@ -1,0 +1,28 @@
+# 算法专属错误映射规则（算法层提供原始异常信息，异常捕获成员维护映射）
+algorithm: stinr
+
+rules:
+  - match_exception: "FileNotFoundError"
+    match_stderr_regex: "FileNotFoundError:"
+    error_code: "INPUT_ERROR"
+    retryable: false
+    description: "输入文件（--input / --config / --sc-ref）不存在"
+  - match_exception: "ValueError"
+    match_stderr_regex: "ValueError:"
+    error_code: "PARAMETER_ERROR"
+    retryable: false
+    description: "超参数取值非法或输入数据 schema/数值校验不通过"
+  - match_stderr_regex: "CUDA out of memory|OutOfMemoryError"
+    error_code: "RESOURCE_ERROR"
+    retryable: true
+    description: "GPU 显存或系统内存不足"
+  - match_exception: "ModuleNotFoundError|ImportError"
+    match_stderr_regex: "ModuleNotFoundError:|ImportError:"
+    error_code: "ENVIRONMENT_ERROR"
+    retryable: false
+    description: "Python 运行环境缺少依赖包"
+  - match_exception: "RuntimeError"
+    match_stderr_regex: "RuntimeError:"
+    error_code: "ALGORITHM_ERROR"
+    retryable: false
+    description: "训练或推理过程中的运行时错误（如设备不可用、数值发散等）"

@@ -1,0 +1,25 @@
+# 算法输入契约（提交给数据层 & 工作流编排成员）
+algorithm: stinr
+
+inputs:
+  - name: standardized_data
+    cli_arg: "--input"
+    format: H5AD
+    required: true
+    description: >
+      符合 Omni-S spatial_data_schema v0.2 的标准化空间转录组数据：
+      adata.X 为原始非负 RNA 计数矩阵 (N, G)；adata.obs 含 sample_id 与 slice_id（int，从 1 开始）；
+      adata.obsm["spatial"] 为无 NaN/Inf 的二维空间坐标 (N, 2)；adata.uns["omni_s"] 含元数据。
+  - name: sc_ref
+    cli_arg: "--sc-ref"
+    format: CSV
+    required: false
+    description: >
+      可选单细胞参考表达矩阵 B（UTF-8 CSV，第一列为 cell_type 索引，其余列为与 adata.var_names
+      交集对齐后的非负基因表达值，形状 C × G_ref）。未提供时自动跳过反卷积损失模块。
+
+preprocessing:
+  - "文件可读性与维度一致性校验（adata.X、obs、var、obsm['spatial'] 形状匹配）"
+  - "adata.X 保持原始非负计数矩阵，禁止在数据层提前执行 log-normalization（依据 ADR-0001）"
+  - "校验 adata.obsm['spatial'] 无 NaN/Inf 且 adata.obs['slice_id'] 为合法整数"
+  - "若提供单细胞参考 sc_ref，由数据层完成与 adata.var_names 的基因交集对齐"
